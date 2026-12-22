@@ -5,10 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': 'http://localhost:8082'
+      '/api': {
+        target: 'http://127.0.0.1:8082',
+        changeOrigin: true,
+      },
     },
-    watch: {
-      ignored: ['**/.chrome-check-profile/**']
-    }
-  }
+  },
 })

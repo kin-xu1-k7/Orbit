@@ -1,10 +1,10 @@
 # Orbit Java Calculator: Complete Source Guide
 
-This guide covers **only the Java part** of Orbit. The Java source file is `java/CalculatorServer.java`. It contains a small HTTP server, two API routes, JSON request/response handling, and a hand-written mathematical expression parser. The page and its styling are outside the scope of this guide.
+This guide covers **only the Java part** of Orbit. The Java source file is `backend/java/CalculatorServer.java`. It contains a small HTTP server, two API routes, JSON request/response handling, and a hand-written mathematical expression parser. The page and its styling are outside the scope of this guide.
 
 ## What the Java program does
 
-When launched, the program listens on the loopback interface at port `8080` by default. It exposes:
+When launched, the program listens on the loopback interface at port `8082` by default. It exposes:
 
 | Route | Purpose |
 | --- | --- |
@@ -15,7 +15,7 @@ Evaluation is performed in Java with `double` values. The parser is a recursive-
 
 ## Reading the source line by line
 
-Line numbers below refer to `java/CalculatorServer.java` as it was read while preparing this guide. Blank lines are called out because they separate logical sections but do not execute.
+Line numbers below refer to `backend/java/CalculatorServer.java` as it was read while preparing this guide. Blank lines are called out because they separate logical sections but do not execute.
 
 ### Imports and class declaration
 
@@ -75,9 +75,9 @@ Declares Java's program entry point.
 - `String[] args`: command-line arguments passed after the class name.
 - `throws Exception`: checked exceptions are allowed to propagate to the launcher. This keeps startup code short, but it is broad: a production service would usually catch and report specific startup failures.
 
-**Line 13 — `int port = args.length == 0 ? 8080 : Integer.parseInt(args[0]);`**
+**Line 13 — `int port = args.length == 0 ? 8082 : Integer.parseInt(args[0]);`**
 
-Selects the listening port. If there are no command-line arguments, the ternary expression chooses `8080`. Otherwise it converts the first argument from text to an integer. For example, launching with `CalculatorServer 9090` selects port `9090`.
+Selects the listening port. If there are no command-line arguments, the ternary expression chooses `8082`. Otherwise it converts the first argument from text to an integer. For example, launching with `CalculatorServer 9090` selects port `9090`.
 
 `args.length == 0` is the condition; the expression before `:` is selected when it is true, and the expression after `:` when it is false. `Integer.parseInt` throws `NumberFormatException` for a nonnumeric port. This line does not validate the legal TCP port range; `HttpServer` will report an invalid address during startup.
 
